@@ -27,9 +27,7 @@
 .gnc-target{position:absolute;left:83%;top:31%;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border:1.5px solid #73d6df;border-radius:50%;background:radial-gradient(circle,#73d6df 0 6%,transparent 7% 31%,#73d6df 32% 34%,transparent 35%);box-shadow:0 0 22px #73d6df15}
 .gnc-target::before,.gnc-target::after{content:"";position:absolute;inset:50% -17%;height:1px;background:linear-gradient(90deg,#73d6df 0 24%,transparent 24% 76%,#73d6df 76%)}
 .gnc-target::after{transform:rotate(90deg)}
-.gnc-label{position:absolute;left:var(--x);top:var(--y);font-size:clamp(8px,1vw,11px);font-weight:650;letter-spacing:.13em;color:#a7becd;white-space:nowrap;transform:translate(-50%,-50%)}
-.gnc-label.emphasis{color:#73d6df}
-@media(max-width:680px){.hero-art.gnc-art{height:auto;min-height:0;margin-top:-16px;padding:0 0 24px}.gnc-diagram{width:min(100%,400px)}.gnc-label{font-size:9px}}
+@media(max-width:680px){.hero-art.gnc-art{height:auto;min-height:0;margin-top:-16px;padding:0 0 24px}.gnc-diagram{width:min(100%,400px)}}
 </style>
 </head>
 <body>
@@ -66,9 +64,6 @@
         <div class="gnc-satellite"><span class="gnc-panel"></span><span class="gnc-body"></span><span class="gnc-panel"></span></div>
         <span class="gnc-vehicle"></span>
         <span class="gnc-target"></span>
-        <span class="gnc-label" style="--x:23%;--y:8%">GNSS</span>
-        <span class="gnc-label" style="--x:50%;--y:80%">GUIDANCE PATH</span>
-        <span class="gnc-label emphasis" style="--x:83%;--y:15%">TARGET</span>
       </div>
     </div>
   </div>
