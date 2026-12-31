@@ -3,7 +3,7 @@
 window.INGCL_CONTENT = {
   faculty: [
     { name: "성상경(Sung Sang Kyung)", role: "Professor", photo: "", research: "항법유도제어", biography: "", email: "sksung@konkuk.ac.kr" },
-    { name: "김형근(Kim Hyeon Geun)", role: "Professor", photo: "", research: "지능형유도제어", biography: "", email: "hyeongkim@konkuk.ac.kr" }
+    { name: "김형근(Kim Hyeong Geun)", role: "Professor", photo: "", research: "지능형유도제어", biography: "", email: "hyeongkim@konkuk.ac.kr" }
   ],
   members: [
     { name: "", role: "Graduate Student", photo: "", research: "", email: "" },
