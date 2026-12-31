@@ -8,6 +8,29 @@
 <link rel="stylesheet" href="./css/style.css">
 <script src="./data/content.js" defer></script>
 <script src="./js/main.js" defer></script>
+<style>
+/* Symbolic GNSS / guidance diagram for the homepage banner. */
+.gnc-art{display:grid;place-items:center}
+.gnc-diagram{width:min(100%,520px);aspect-ratio:5/4;position:relative;isolation:isolate;color:#73d6df}
+.gnc-diagram::before{content:"";position:absolute;inset:5% 2%;background-image:linear-gradient(#8ab8c515 1px,transparent 1px),linear-gradient(90deg,#8ab8c515 1px,transparent 1px);background-size:8% 10%;mask-image:radial-gradient(ellipse,#000 25%,transparent 76%);pointer-events:none}
+.gnc-line{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:0;transform:rotate(var(--a));transform-origin:left center;border-top:1.5px solid #73d6df;opacity:.8}
+.gnc-line.signal{border-top:1.5px dashed #94cbd9;opacity:.65}
+.gnc-line.future{border-top:2px dashed #73d6df;opacity:.85}
+.gnc-line.past{border-top:2px solid #73d6df;opacity:.58}
+.gnc-node{position:absolute;left:var(--x);top:var(--y);width:9px;aspect-ratio:1;border:1.5px solid #73d6df;border-radius:50%;background:#15263b;transform:translate(-50%,-50%)}
+.gnc-satellite{position:absolute;left:23%;top:20%;width:26%;aspect-ratio:3.5;display:flex;align-items:center;gap:4%;transform:translate(-50%,-50%) rotate(-22deg);color:#a8dee6}
+.gnc-panel{height:77%;flex:1;border:1.5px solid currentColor;background:linear-gradient(90deg,transparent 48%,#a8dee66b 49% 51%,transparent 52%),linear-gradient(0deg,transparent 48%,#a8dee66b 49% 51%,transparent 52%),#73d6df14}
+.gnc-body{width:25%;height:95%;position:relative;border:1.5px solid currentColor;background:#14283c;border-radius:3px}
+.gnc-body::before{content:"";position:absolute;width:38%;height:38%;border:1px solid currentColor;border-radius:100%;top:27%;left:31%}
+.gnc-body::after{content:"";position:absolute;width:54%;height:22%;left:23%;bottom:-25%;border:1px solid currentColor;border-radius:0 0 50% 50%}
+.gnc-vehicle{position:absolute;left:44%;top:65%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(78deg);background:#73d6df;clip-path:polygon(50% 0,97% 100%,50% 76%,3% 100%);filter:drop-shadow(0 0 8px #73d6df55)}
+.gnc-target{position:absolute;left:83%;top:31%;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border:1.5px solid #73d6df;border-radius:50%;background:radial-gradient(circle,#73d6df 0 6%,transparent 7% 31%,#73d6df 32% 34%,transparent 35%);box-shadow:0 0 22px #73d6df15}
+.gnc-target::before,.gnc-target::after{content:"";position:absolute;inset:50% -17%;height:1px;background:linear-gradient(90deg,#73d6df 0 24%,transparent 24% 76%,#73d6df 76%)}
+.gnc-target::after{transform:rotate(90deg)}
+.gnc-label{position:absolute;left:var(--x);top:var(--y);font-size:clamp(8px,1vw,11px);font-weight:650;letter-spacing:.13em;color:#a7becd;white-space:nowrap;transform:translate(-50%,-50%)}
+.gnc-label.emphasis{color:#73d6df}
+@media(max-width:680px){.hero-art.gnc-art{height:auto;min-height:0;margin-top:-16px;padding:0 0 24px}.gnc-diagram{width:min(100%,400px)}.gnc-label{font-size:9px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,8 +55,21 @@
       <p class="hero-intro">Research laboratory</p>
       <div class="hero-actions"><a class="primary" href="#research">Explore our research <span aria-hidden="true">↗</span></a><a class="secondary" href="#people">Meet our team <span aria-hidden="true">→</span></a></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <img src="./assets/navigation-hero.png" alt="" width="1402" height="1122" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 96%,transparent 100%);">
+    <div class="hero-art gnc-art" aria-hidden="true">
+      <div class="gnc-diagram">
+        <span class="gnc-line signal" style="--x:23%;--y:24%;--w:39%;--a:57.4deg"></span>
+        <span class="gnc-line past" style="--x:14%;--y:84%;--w:33.65%;--a:-26.9deg"></span>
+        <span class="gnc-line future" style="--x:44%;--y:65%;--w:22.5%;--a:-12.3deg"></span>
+        <span class="gnc-line future" style="--x:66%;--y:59%;--w:28.1%;--a:-52.8deg"></span>
+        <span class="gnc-node" style="--x:14%;--y:84%"></span>
+        <span class="gnc-node" style="--x:66%;--y:59%"></span>
+        <div class="gnc-satellite"><span class="gnc-panel"></span><span class="gnc-body"></span><span class="gnc-panel"></span></div>
+        <span class="gnc-vehicle"></span>
+        <span class="gnc-target"></span>
+        <span class="gnc-label" style="--x:23%;--y:8%">GNSS</span>
+        <span class="gnc-label" style="--x:50%;--y:80%">GUIDANCE PATH</span>
+        <span class="gnc-label emphasis" style="--x:83%;--y:15%">TARGET</span>
+      </div>
     </div>
   </div>
 </section>
